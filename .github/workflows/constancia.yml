@@ -1,0 +1,33 @@
+name: Papel de parede
+on:
+  push:
+    branches: [main]
+    paths: [dias.json, gerar.py, plate.js]
+  schedule:
+    - cron: '7 3 * * *'   # 00:07 em Pernambuco
+    - cron: '23 6 * * *'  # reforço, 03:23
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: imagem
+  cancel-in-progress: false
+jobs:
+  imagem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install --quiet playwright pillow
+      - run: python3 gerar.py dias.json
+      - name: Salvar se mudou
+        run: |
+          git add constancia.jpg
+          git diff --cached --quiet && exit 0
+          git config user.name 'marev'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Imagem do dia'
+          git pull -q --rebase origin main
+          git push -q
