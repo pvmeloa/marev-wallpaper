@@ -23,4 +23,12 @@ async function wall(d,t){await Promise.all([document.fonts.load('italic 800 expa
  else{const g=6,s=(V-g*6)/7,hh=40,y=314;DOW.forEach((q,i)=>tx(q,X+i*(s+g)+s/2,y-10,G(11),MUT,'center'));for(let i=0;i<d.n;i++){const q=d.first+i;cell(X+q%7*(s+g),y+Math.floor(q/7)*(hh+g),s,hh,d.marks[i],d.future||i>=d.today-1?d.plan[i]:0,d.now&&i===d.today-1,i+1,14.5)}end=y+Math.ceil((d.first+d.n)/7)*(hh+g)-g}
  const ly=end+27;c.fillStyle=OR;c.beginPath();c.roundRect(X,ly-9,11,11,3.3);c.fill();tx('Academia',X+16,ly,G(11.5),MUT);c.fillStyle=LI;c.beginPath();c.arc(X+91,ly-3.500,5.500,0,TAU);c.fill();tx('Futevôlei',X+101,ly,G(11.5),MUT);tx(d.l3,w-X,ly,G(11.5),MUT,'right');
  return new Promise(z=>cv.toBlob(z,'image/png'))}
-return{TH,wall}})();
+// 365 pontos: um por dia, aceso só quando houve treino ou jogo
+async function pontos(d,t){await Promise.all([600,700].map(w=>document.fonts.load(w+' 20px Geist'))).catch(()=>{});
+ const P={marinho:['#060d20','#4d9dff','#5eead4','#8fa3cf','#22335f','#3f5587'],gelo:['#eef4ff','#1f6fe6','#12a594','#4a5f8d','#d3def2','#aebfde'],preto:['#050506','#ffffff','#5eead4','#a5a5aa','#26262a','#4c4c52']}[t],[BG,TR,FU,TX,OFF,PAS]=P,W=1290,H=2796,k=W/342,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.scale(k,k);
+ c.fillStyle=BG;c.fillRect(0,0,342,H/k);
+ const n=15,p=15.3,r=4.9,x0=171-p*(n-1)/2,y0=250,tx=(s,x,y,f,col,al)=>{c.font=f;c.textAlign=al;c.fillStyle=col;c.fillText(s,x,y);return c.measureText(s).width};
+ d.marks.forEach((m,i)=>{const x=x0+i%n*p,y=y0+Math.floor(i/n)*p,h=i===d.today;c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=m===1?TR:m===2?FU:i<d.today?PAS:OFF;c.fill();if(h){if(!m){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle='#ff7a1a';c.fill()}else{c.beginPath();c.arc(x,y,r+1.7,0,TAU);c.strokeStyle='#ff7a1a';c.lineWidth=1.5;c.stroke()}}});
+ const y=y0+Math.ceil(d.marks.length/n)*p+14,a=d.marks.filter(Boolean).length,A=`${a} ${a===1?'dia ativo':'dias ativos'}`,B=`  ·  faltam ${Math.max(0,d.marks.length-d.today-1)}`;c.font=G(12,700);const wa=c.measureText(A).width;c.font=G(12,600);const wb=c.measureText(B).width,x=171-(wa+wb)/2;tx(A,x,y,G(12,700),TR,'left');tx(B,x+wa,y,G(12,600),TX,'left');
+ return new Promise(z=>cv.toBlob(z,'image/png'))}
+return{TH,wall,pontos}})();
