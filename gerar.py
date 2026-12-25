@@ -1,11 +1,13 @@
 """Desenha constancia.jpg (1290x2796) com os dias de treino e de jogo.
 Uso: python3 gerar.py entrada.json
-entrada.json: {"logs": ["AAAA-MM-DD", ...], "games": ["AAAA-MM-DD", ...], "hoje": "AAAA-MM-DD"}
+entrada.json: {"logs": ["AAAA-MM-DD", ...], "games": ["AAAA-MM-DD", ...], "hoje": "AAAA-MM-DD" (opcional)}
 So datas: nenhum outro dado entra aqui, porque a pasta e publica."""
 import sys, json, re, base64, datetime as D, io, shutil, pathlib
 P = pathlib.Path(__file__).parent
 E = json.load(open(sys.argv[1]))
 dt = lambda s: D.date.fromisoformat(s)
+# sem "hoje" no arquivo, usa a data em Pernambuco
+E.setdefault('hoje', D.datetime.now(D.timezone(D.timedelta(hours=-3))).date().isoformat())
 for k in ('logs', 'games'):
     assert all(re.fullmatch(r'\d{4}-\d\d-\d\d', x) for x in E[k]), k + ' deve ter so datas'
 logs, games, T = set(E['logs']), set(E['games']), dt(E['hoje'])
