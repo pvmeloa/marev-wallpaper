@@ -25,7 +25,7 @@ async function wall(d,t){await Promise.all([document.fonts.load('italic 800 expa
  return new Promise(z=>cv.toBlob(z,'image/png'))}
 // 365 pontos: um por dia, aceso só quando houve treino ou jogo
 async function pontos(d,t){await Promise.all([600,700].map(w=>document.fonts.load(w+' 20px Geist'))).catch(()=>{});
- const P={marinho:['#060d20','#4d9dff','#5eead4','#8fa3cf','#22335f','#3f5587'],gelo:['#eef4ff','#1f6fe6','#12a594','#4a5f8d','#d3def2','#aebfde'],preto:['#050506','#ffffff','#5eead4','#a5a5aa','#26262a','#4c4c52']}[t],[BG,TR,FU,TX,OFF,PAS]=P,W=1290,H=2796,k=W/342,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.scale(k,k);
+ const P={marinho:['#060d20','#4d9dff','#5eead4','#8fa3cf','#22335f','#3f5587'],gelo:['#eef4ff','#1f6fe6','#12a594','#4a5f8d','#d3def2','#aebfde'],preto:['#000000','#4d9dff','#5eead4','#a5a5aa','#2a2a2e','#56565d']}[t],[BG,TR,FU,TX,OFF,PAS]=P,W=1290,H=2796,k=W/342,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.scale(k,k);
  c.fillStyle=BG;c.fillRect(0,0,342,H/k);
  const n=15,p=15.3,r=4.9,x0=171-p*(n-1)/2,y0=250,tx=(s,x,y,f,col,al)=>{c.font=f;c.textAlign=al;c.fillStyle=col;c.fillText(s,x,y);return c.measureText(s).width};
  d.marks.forEach((m,i)=>{const x=x0+i%n*p,y=y0+Math.floor(i/n)*p,h=i===d.today;c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=m===1?TR:m===2?FU:i<d.today?PAS:OFF;c.fill();if(h){if(!m){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle='#ff7a1a';c.fill()}else{c.beginPath();c.arc(x,y,r+1.7,0,TAU);c.strokeStyle='#ff7a1a';c.lineWidth=1.5;c.stroke()}}});
