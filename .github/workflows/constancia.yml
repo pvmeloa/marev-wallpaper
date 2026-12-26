@@ -4,8 +4,7 @@ on:
     branches: [main]
     paths: [dias.json, gerar.py, plate.js]
   schedule:
-    - cron: '7 3 * * *'   # 00:07 em Pernambuco
-    - cron: '23 6 * * *'  # reforço, 03:23
+    - cron: '17 3-13 * * *'  # de hora em hora, das 00:17 às 10:17 em Pernambuco (o GitHub costuma atrasar)
   workflow_dispatch:
 permissions:
   contents: write
