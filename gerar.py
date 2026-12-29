@@ -16,7 +16,7 @@ def pontos(T):
     todos = sorted(x for x in logs | games if x <= T.isoformat()); ini = dt(todos[0]) if todos else T
     # 365 pontos a partir do primeiro registro (ou do proprio dia, se ainda nao ha nenhum)
     dias = [ini + D.timedelta(i) for i in range(365)]
-    marks = [0 if d > T else 1 if d.isoformat() in logs else 2 if d.isoformat() in games else 0 for d in dias]
+    marks = [0 if d > T else (d.isoformat() in logs) + 2 * (d.isoformat() in games) for d in dias]
     return dict(marks=marks, today=(T - ini).days)
 prox = [HOJE + D.timedelta(i) for i in range(8)]
 from playwright.sync_api import sync_playwright
